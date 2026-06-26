@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Student</title>
+
+    <link rel="stylesheet" th:href="@{/style.css}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <div class="card">
+
+        <h2>
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            Add Student
+
+        </h2>
+
+        <form th:action="@{/student/save}"
+              th:object="${student}"
+              method="post">
+
+            <div class="form-group">
+
+                <label>Student Name</label>
+
+                <input type="text"
+                       th:field="*{name}"
+                       placeholder="Enter Student Name"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Email</label>
+
+                <input type="email"
+                       th:field="*{email}"
+                       placeholder="Enter Email"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Course</label>
+
+                <input type="text"
+                       th:field="*{course}"
+                       placeholder="Enter Course"
+                       required>
+
+            </div>
+
+            <div class="buttons">
+
+                <button type="submit" class="save-btn">
+
+                    Save Student
+
+                </button>
+
+                <a th:href="@{/}" class="cancel-btn">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
